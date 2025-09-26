@@ -1,0 +1,13 @@
+from amulet.experiments.experiment import Experiment, ExperimentResult, catch_error
+
+
+class ${name}(Experiment):
+    def __init__(self, config: str) -> None:
+        super().__init__(config)
+
+    @catch_error
+    def __call__(self, query: str) -> ExperimentResult:
+        """
+        Add experiment implementation here.
+        """
+        return ExperimentResult(search_result=[])

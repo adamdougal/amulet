@@ -1,0 +1,40 @@
+{
+  "name": "amulet",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/azure-cli:1": {
+      "extensions": "ml"
+    },
+    "ghcr.io/va-h/devcontainers-features/uv:1": {
+      "version": "0.8.22",
+      "shellautocompletion": true
+    }
+  },
+  "postCreateCommand": "make setup",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "bierner.github-markdown-preview",
+        "ms-python.python",
+        "DavidAnson.vscode-markdownlint",
+        "ms-python.black-formatter",
+        "tamasfe.even-better-toml",
+        "github.vscode-pull-request-github",
+        "charliermarsh.ruff",
+        "redhat.vscode-yaml",
+        "github.vscode-github-actions",
+        "ms-azuretools.azure-dev",
+        "ms-azuretools.vscode-docker"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": ".venv/bin/python"
+      }
+    }
+  },
+  "containerEnv": {
+		"UV_LINK_MODE": "copy"
+	},
+  "mounts": [
+    "type=bind,source=${localEnv:HOME}${localEnv:USERPROFILE}/.ssh,target=/home/vscode/.ssh,readonly"
+  ]
+}

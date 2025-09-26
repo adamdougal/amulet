@@ -1,0 +1,219 @@
+{
+  "$defs": {
+    "AzureAISearchConfig": {
+      "properties": {
+        "connection": {
+          "description": "The name of the Azure AI Search connection in Azure Machine Learning.",
+          "title": "Connection",
+          "type": "string"
+        },
+        "top_k": {
+          "default": 10,
+          "description": "The number of retrieved nodes.",
+          "title": "Top K",
+          "type": "integer"
+        },
+        "top_n": {
+          "default": 10,
+          "description": "The number of filtered nodes.",
+          "title": "Top N",
+          "type": "integer"
+        },
+        "indexes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Dictionary of indexes in Azure AI Search.",
+          "title": "Indexes",
+          "type": "object"
+        }
+      },
+      "required": [
+        "connection",
+        "indexes"
+      ],
+      "title": "AzureAISearchConfig",
+      "type": "object"
+    },
+    "AzureOpenAIConfig": {
+      "properties": {
+        "connection": {
+          "description": "The name of the Azure OpenAI connection in Azure Machine Learning.",
+          "title": "Connection",
+          "type": "string"
+        },
+        "deployments": {
+          "$ref": "#/$defs/DeploymentConfig",
+          "description": "Specify the model deployments in Azure OpenAI."
+        }
+      },
+      "required": [
+        "connection",
+        "deployments"
+      ],
+      "title": "AzureOpenAIConfig",
+      "type": "object"
+    },
+    "DeploymentConfig": {
+      "properties": {
+        "embeddings": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The name of the embeddings deployment.",
+          "title": "Embeddings"
+        },
+        "chat": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The name of the chat deployment.",
+          "title": "Chat"
+        }
+      },
+      "title": "DeploymentConfig",
+      "type": "object"
+    },
+    "ExperimentConfig": {
+      "properties": {
+        "class": {
+          "description": "The experiment class to run. Will be imported from `amulet.experiments`.",
+          "title": "Class",
+          "type": "string"
+        },
+        "target_field": {
+          "default": "ResultId",
+          "description": "The field containing the part number/ID, to compare against the ground truth.",
+          "title": "Target Field",
+          "type": "string"
+        },
+        "azure_openai": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AzureOpenAIConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "ai_search": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AzureAISearchConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "class"
+      ],
+      "title": "ExperimentConfig",
+      "type": "object"
+    },
+    "PipelineConfig": {
+      "properties": {
+        "experiment_name": {
+          "description": "The experiment name.",
+          "title": "Experiment Name",
+          "type": "string"
+        },
+        "job_name": {
+          "default": "",
+          "description": "The job name. If not provided, an auto-generated name will be used.",
+          "title": "Job Name",
+          "type": "string"
+        },
+        "subscription_id": {
+          "description": "The Azure subscription ID.",
+          "title": "Subscription Id",
+          "type": "string"
+        },
+        "resource_group": {
+          "description": "The Azure resource group name.",
+          "title": "Resource Group",
+          "type": "string"
+        },
+        "workspace_name": {
+          "description": "The Azure Machine Learning workspace name.",
+          "title": "Workspace Name",
+          "type": "string"
+        },
+        "compute_name": {
+          "anyOf": [
+            {
+              "pattern": "^azureml:.+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The compute target to use for the pipeline, using the `azureml:<compute-name>` syntax. If not provided, serverless compute will be used.",
+          "title": "Compute Name"
+        },
+        "dataset": {
+          "description": "The input data asset to use for search and evaluation, containing queries and ground truths. This can be a data asset in Azure Machine Learning, or a local path (relative to the config file directory). See https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-job-pipeline?view=azureml-api-2#job-inputs.",
+          "title": "Dataset",
+          "type": "string"
+        },
+        "concurrency": {
+          "default": 4,
+          "description": "The number of rows in the dataset to process at once, in both search and evaluation. A higher concurrency should result in a faster overall experiment time, however setting the concurrency too high may cause API throttling or rate-limiting errors.",
+          "exclusiveMinimum": 0,
+          "title": "Concurrency",
+          "type": "integer"
+        },
+        "condense_report": {
+          "default": true,
+          "description": "Whether to condense the search results on the final HTML report to only include the `target_field`. Defaults to `true`.",
+          "title": "Condense Report",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "experiment_name",
+        "subscription_id",
+        "resource_group",
+        "workspace_name",
+        "dataset"
+      ],
+      "title": "PipelineConfig",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "experiment": {
+      "$ref": "#/$defs/ExperimentConfig",
+      "description": "Configuration used within an experiment."
+    },
+    "pipeline": {
+      "$ref": "#/$defs/PipelineConfig",
+      "description": "Configuration used for Azure Machine Learning pipelines."
+    }
+  },
+  "required": [
+    "experiment",
+    "pipeline"
+  ],
+  "title": "Config",
+  "type": "object"
+}

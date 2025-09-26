@@ -1,0 +1,24 @@
+experiment:
+  class: MyExperiment
+  target_field: ResultId
+  azure_openai:
+    connection: openai-connection
+    deployments:
+      embeddings: text-embedding-3-large
+      chat: gpt-4o
+  ai_search:
+    connection: search-connection
+    indexes:
+      primary: my-index
+
+
+pipeline:
+  experiment_name: My_Experiment
+  job_name: My_Job
+  subscription_id: 123-4567-8901
+  resource_group: rg-myresourcegroup
+  workspace_name: aml-myworkspace
+  compute_name: "azureml:my-compute"
+  dataset: azureml:my_dataset@latest
+  concurrency: 1
+  condense_report: true

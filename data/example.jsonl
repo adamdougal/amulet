@@ -1,0 +1,20 @@
+{"query": "What is the capital of France?", "ground_truth": "Paris is the capital city of France."}
+{"query": "What is the chemical formula for water?", "ground_truth": "Water has the chemical formula H2O, representing two hydrogen atoms bonded to one oxygen atom."}
+{"query": "Who wrote the novel '1984'?", "ground_truth": "George Orwell wrote the dystopian novel 'Nineteen Eighty-Four'."}
+{"query": "Which planet is the largest in our solar system?", "ground_truth": "Jupiter is the largest planet in the solar system."}
+{"query": "What process do plants use to convert sunlight into energy?", "ground_truth": "Through photosynthesis, plants convert sunlight, carbon dioxide, and water into glucose and oxygen."}
+{"query": "When did Apollo 11 land on the Moon?", "ground_truth": "Apollo 11 landed on the Moon on July 20, 1969."}
+{"query": "What gas makes up the majority of Earth's atmosphere?", "ground_truth": "Nitrogen accounts for about 78 percent of Earth's atmosphere."}
+{"query": "Who painted the Mona Lisa?", "ground_truth": "Leonardo da Vinci painted the Mona Lisa."}
+{"query": "What does the Pythagorean theorem state?", "ground_truth": "The Pythagorean theorem states that in a right triangle, the square of the hypotenuse equals the sum of the squares of the other two sides."}
+{"query": "Which river is the longest in Africa?", "ground_truth": "The Nile River is the longest river in Africa, stretching over 6,650 kilometers."}
+{"query": "Which organ is responsible for pumping blood through the human body?", "ground_truth": "The heart pumps blood throughout the human body."}
+{"query": "Which element has the chemical symbol Fe?", "ground_truth": "The chemical symbol Fe stands for iron."}
+{"query": "What is the speed of light in a vacuum?", "ground_truth": "Light travels in a vacuum at approximately 299,792,458 meters per second."}
+{"query": "What does DNA stand for?", "ground_truth": "DNA stands for deoxyribonucleic acid."}
+{"query": "Who developed the theory of relativity?", "ground_truth": "Albert Einstein developed the theory of relativity."}
+{"query": "What is the boiling point of water at sea level in degrees Celsius?", "ground_truth": "At sea level, water boils at 100 degrees Celsius."}
+{"query": "Which planet is known as the Red Planet?", "ground_truth": "Mars is commonly called the Red Planet due to its iron oxide-rich surface."}
+{"query": "What language is primarily spoken in Brazil?", "ground_truth": "Portuguese is the primary language spoken in Brazil."}
+{"query": "What is the largest mammal on Earth?", "ground_truth": "The blue whale is the largest mammal on Earth."}
+{"query": "What is the square root of 144?", "ground_truth": "The square root of 144 is 12."}

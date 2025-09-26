@@ -1,0 +1,23 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+description: Run search and evaluation job
+
+command: >-
+  python -m amulet.evaluate.run
+  --config-file '${{ inputs.config_file }}'
+  --input-file '${{ inputs.input_file }}'
+
+code: ../../src
+
+inputs:
+  config_file:
+    type: uri_file
+  input_file:
+    type: uri_file
+
+environment:
+  build:
+    path: ../environment
+
+identity:
+  type: managed_identity

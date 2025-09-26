@@ -1,0 +1,26 @@
+.hidden {
+    display: none
+}
+
+table {
+    border: 1px solid black;
+    border-collapse: collapse;
+}
+
+table td {
+    vertical-align: top;
+}
+
+th,
+td {
+    font-family: monospace;
+    font-weight: bolder;
+    white-space-collapse: preserve;
+    border: 1px solid black;
+    border-collapse: collapse;
+}
+
+#scores li {
+    display: inline;
+    margin-right: 2rem;
+}
